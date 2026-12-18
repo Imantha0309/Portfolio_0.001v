@@ -1,5 +1,6 @@
 // Exactly one project should have featured: true.
-// Replace the image paths with real screenshots in /public/images.
+// frameBg matches each screenshot's edge colour so letterboxing is invisible.
+// screenshots: extra images ({ src, alt }) shown as thumbnails in the modal.
 export const projects = [
   {
     id: "p1",
@@ -12,11 +13,8 @@ export const projects = [
     image: "/projects/polion.png",
     imageAlt:
       "POLION promo graphic: make your portfolio in 1 minute, with three portfolio template previews",
-    screenshots: [
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-    ],
+    frameBg: "#170c27",
+    screenshots: [],
     liveUrl: "https://imantha0309.github.io/Polion.github.io/#/",
     repoUrl: "https://github.com/Imantha0309/Polion.github.io",
     featured: false,
@@ -41,11 +39,8 @@ export const projects = [
     image: "/projects/updater.png",
     imageAlt:
       "Software Updater dashboard with a five-step guide, download and refresh buttons, and status cards for installed apps, updates available, updated and failed",
-    screenshots: [
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-    ],
+    frameBg: "#111c2e",
+    screenshots: [],
     howItWorks: [
       "Download and run a small helper on your Windows PC",
       "The helper scans installed apps using winget",
@@ -68,11 +63,8 @@ export const projects = [
     image: "/projects/player.png",
     imageAlt:
       "My Music Box player with a vinyl record and tonearm, playback controls, volume slider and the song library",
-    screenshots: [
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-    ],
+    frameBg: "#f7e8dc",
+    screenshots: [],
     liveUrl: "https://musicplayer-app-omega.vercel.app/",
     repoUrl: "https://github.com/Imantha0309/music_player-app",
     featured: true,
@@ -88,11 +80,8 @@ export const projects = [
     image: "/projects/dolist.png",
     imageAlt:
       "To-Do-List dashboard with a daily plan, progress ring, up-next card and task search",
-    screenshots: [
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-      { src: null, alt: "Screenshot not added yet" },
-    ],
+    frameBg: "#f2efe9",
+    screenshots: [],
     liveUrl: "https://brain-rott.vercel.app/",
     repoUrl: "https://github.com/Imantha0309/Brain_Rot",
     featured: false,
@@ -107,6 +96,8 @@ export const projects = [
       "A short description of what this project does, the problem it solves and what you built.",
     stack: ["Python"],
     image: "/images/project-5.svg",
+    imageAlt: "Placeholder screenshot for Project Five",
+    screenshots: [],
     liveUrl: "#",
     repoUrl: "#",
     featured: false,

@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import BrowserFrame from "./BrowserFrame.jsx";
+import { srcSetFor } from "../lib/img.js";
+
+const PREVIEW_SIZES = "(max-width: 899px) 92vw, 480px";
+const THUMB_SIZES = "(max-width: 899px) 28vw, 140px";
 
 export default function ProjectModal({ project, onClose }) {
   const reduce = useReducedMotion();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
-  const [activeShot, setActiveShot] = useState(null);
+  const shots = (project.screenshots ?? []).filter((s) => s.src);
+  const [activeShot, setActiveShot] = useState(0);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -40,11 +46,11 @@ export default function ProjectModal({ project, onClose }) {
   }, [onClose]);
 
   const fade = reduce ? { duration: 0.01 } : { duration: 0.3 };
-  const shots = project.screenshots ?? [];
-  const previewSrc = activeShot?.src ?? project.image;
-  const previewAlt =
-    activeShot?.alt ?? project.imageAlt ?? `Screenshot of ${project.title}`;
   const meta = [project.category, project.year].filter(Boolean).join(" · ");
+  const preview = shots[activeShot] ?? {
+    src: project.image,
+    alt: project.imageAlt ?? `Screenshot of ${project.title}`,
+  };
 
   return (
     <motion.div
@@ -67,30 +73,44 @@ export default function ProjectModal({ project, onClose }) {
           layoutId={reduce ? undefined : `project-img-${project.id}`}
         >
           <div className="modal-preview">
-            {previewSrc && <img src={previewSrc} alt={previewAlt} />}
+            <BrowserFrame tone={project.frameBg} variant="modal">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={preview.src}
+                  src={preview.src}
+                  srcSet={srcSetFor(preview.src)}
+                  sizes={PREVIEW_SIZES}
+                  alt={preview.alt}
+                  loading="lazy"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                />
+              </AnimatePresence>
+            </BrowserFrame>
           </div>
           {shots.length > 0 && (
             <ul className="modal-thumbs" aria-label="Project screenshots">
               {shots.map((shot, i) => (
-                <li key={i}>
-                  {shot.src ? (
-                    <button
-                      type="button"
-                      className="modal-thumb"
-                      onClick={() => setActiveShot(shot)}
-                      aria-pressed={activeShot === shot}
-                      aria-label={`Show screenshot: ${shot.alt}`}
-                    >
-                      <img src={shot.src} alt="" />
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="modal-thumb is-placeholder"
-                      disabled
-                      aria-label="Screenshot not added yet"
-                    />
-                  )}
+                <li key={shot.src}>
+                  <button
+                    type="button"
+                    className="modal-thumb"
+                    onClick={() => setActiveShot(i)}
+                    aria-pressed={i === activeShot}
+                    aria-label={`Show screenshot ${i + 1}: ${shot.alt ?? project.title}`}
+                  >
+                    <BrowserFrame tone={project.frameBg} variant="thumb">
+                      <img
+                        src={shot.src}
+                        srcSet={srcSetFor(shot.src)}
+                        sizes={THUMB_SIZES}
+                        alt=""
+                        loading="lazy"
+                      />
+                    </BrowserFrame>
+                  </button>
                 </li>
               ))}
             </ul>

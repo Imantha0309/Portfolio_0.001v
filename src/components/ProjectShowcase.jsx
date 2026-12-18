@@ -1,11 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects.js";
+import { srcSetFor } from "../lib/img.js";
+import useTilt from "../hooks/useTilt.js";
+import BrowserFrame from "./BrowserFrame.jsx";
 import ProjectModal from "./ProjectModal.jsx";
 
 const ROTATE_STEP = 4.5; // degrees per position from centre
 const Y_OFFSETS = [0, 12, 40]; // by distance from centre
-const CARD_RATIO = 460 / 360;
+const FRAME_RATIO = 10 / 16; // 16:10 screenshot frame
+const CARD_PADDING = 10; // space around the frame inside the card
+const CARD_EXTRA = 20 + 49 + 2; // browser bar + caption + borders
+
+function Tilt({ className, children }) {
+  const ref = useTilt(6);
+  return (
+    <span ref={ref} className={className}>
+      {children}
+    </span>
+  );
+}
 
 function useElementWidth(ref) {
   const [w, setW] = useState(0);
@@ -78,7 +92,8 @@ export default function ProjectShowcase() {
 
   // Desktop fan geometry, computed from the available width
   const cardW = isMobile ? 0 : Math.min(360, Math.max(160, (width || 1200) / 4.2));
-  const cardH = cardW * CARD_RATIO;
+  const screenW = Math.max(0, cardW - CARD_PADDING * 2);
+  const cardH = screenW * FRAME_RATIO + CARD_EXTRA + CARD_PADDING;
   const step = cardW * 0.78;
 
   const stateFor = (p, i) => {
@@ -131,6 +146,7 @@ export default function ProjectShowcase() {
       expanded && !isMobile && !reduce
         ? {
             y: s.shown.y - 24,
+            z: 36,
             scale: 1.04,
             rotate: 0,
             transition: { type: "spring", stiffness: 260, damping: 24 },
@@ -141,7 +157,6 @@ export default function ProjectShowcase() {
       ? {}
       : {
           width: cardW,
-          height: cardH,
           marginLeft: -cardW / 2,
           zIndex: isHovered ? 50 : 10 - Math.abs(s.pos),
         };
@@ -168,14 +183,20 @@ export default function ProjectShowcase() {
             className="project-img"
             layoutId={reduce ? undefined : `project-img-${p.id}`}
           >
-            <img
-              src={p.image}
-              alt={`Screenshot of ${p.title}`}
-              width="720"
-              height="920"
-              loading={p.featured ? "eager" : "lazy"}
-              draggable="false"
-            />
+            <Tilt className="shot-tilt">
+              <BrowserFrame tone={p.frameBg} variant="card">
+                <img
+                  src={p.image}
+                  srcSet={srcSetFor(p.image)}
+                  sizes="(max-width: 767px) 72vw, 360px"
+                  alt={p.imageAlt ?? `Screenshot of ${p.title}`}
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </BrowserFrame>
+            </Tilt>
           </motion.span>
           <span className="project-caption">
             <span className="project-index">{String(i + 1).padStart(2, "0")}</span>
@@ -204,7 +225,7 @@ export default function ProjectShowcase() {
       <div
         ref={stageRef}
         className="project-stage"
-        style={isMobile ? undefined : { height: cardH + 110 }}
+        style={isMobile ? undefined : { height: cardH + 190 }}
       >
         <ul className={`project-list ${isMobile ? "is-row" : "is-fan"}`}>
           {ordered.map(renderCard)}

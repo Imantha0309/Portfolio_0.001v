@@ -1,0 +1,177 @@
+/* ============================================================
+   Project visuals
+   Device frames, 16:10 screenshots and 3D depth for the
+   Projects grid and the project modal. Loaded after
+   styles.css, so it only refines what needs to change.
+   ============================================================ */
+
+/* ---------- Shared browser frame ---------- */
+.shot-frame {
+  --bar-h: 22px;
+  --dot: 6px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 1px 0 0 rgba(255, 255, 255, 0.4),
+    0 1px 2px rgba(10, 10, 10, 0.16),
+    0 10px 24px rgba(10, 10, 10, 0.12),
+    0 30px 60px rgba(10, 10, 10, 0.1);
+}
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--bar-h);
+  padding: 0 10px;
+  background: #f4f3f1;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.06);
+}
+.shot-bar i {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: #d8d5cf;
+}
+.shot-bar i:nth-child(2) {
+  background: #cecac3;
+}
+.shot-bar i:nth-child(3) {
+  background: #c4bfb7;
+}
+.shot-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--shot-bg, #f3f4f6);
+}
+.shot-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ---------- Projects grid ---------- */
+.project-item {
+  perspective: 1200px;
+}
+.project-card {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 1px 2px rgba(10, 10, 10, 0.07),
+    0 12px 28px rgba(10, 10, 10, 0.09),
+    0 32px 64px rgba(10, 10, 10, 0.07);
+}
+.project-card:hover {
+  box-shadow:
+    0 2px 4px rgba(10, 10, 10, 0.08),
+    0 18px 40px rgba(10, 10, 10, 0.12),
+    0 44px 88px rgba(10, 10, 10, 0.1);
+}
+.project-img {
+  flex: none;
+  overflow: visible;
+  padding: 10px;
+  background: transparent;
+}
+.shot-tilt {
+  display: block;
+}
+.shot-frame--card {
+  --bar-h: 20px;
+  --dot: 5px;
+  border-radius: 8px;
+}
+.shot-frame--card .shot-bar {
+  gap: 4px;
+  padding: 0 8px;
+}
+@media (min-width: 768px) {
+  .project-stage {
+    padding: 0 clamp(8px, 2vw, 24px) 32px;
+  }
+}
+@media (max-width: 767px) {
+  .project-card.project-card {
+    aspect-ratio: auto;
+    height: auto;
+  }
+}
+@media (max-width: 899px) {
+  /* The framed 16:10 preview must not be clipped by the old 38vh cap. */
+  .modal-img {
+    max-height: none;
+  }
+}
+
+/* ---------- Modal ---------- */
+.modal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  perspective: 1000px;
+}
+.shot-frame--modal {
+  --bar-h: 26px;
+  --dot: 7px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 12px;
+  transform: rotateX(1deg) rotateY(-3deg);
+  transition: transform 0.45s var(--ease);
+}
+.shot-frame--modal:hover {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-frame--modal {
+    transform: none;
+    transition: none;
+  }
+}
+.modal-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0.65;
+  transition: opacity 0.25s;
+}
+.modal-thumb:hover {
+  opacity: 0.9;
+}
+.modal-thumb[aria-pressed="true"] {
+  opacity: 1;
+  outline: none;
+}
+.modal-thumb,
+.modal-thumb[aria-pressed="true"] {
+  outline: none;
+}
+.shot-frame--thumb {
+  --bar-h: 14px;
+  --dot: 4px;
+  border-radius: 6px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.shot-frame--thumb .shot-bar {
+  gap: 3px;
+  padding: 0 6px;
+}
+.modal-thumb[aria-pressed="true"] .shot-frame--thumb {
+  outline-color: var(--ink);
+}
+.modal-thumb:hover .shot-frame--thumb {
+  outline-color: rgba(10, 10, 10, 0.35);
+}
