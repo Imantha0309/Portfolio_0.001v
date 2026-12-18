@@ -6,7 +6,7 @@ export const site = {
   role: "Software Engineer",
   intro:
     "I design, build, and deliver scalable web applications with clean architecture, modern technologies, and meaningful user experiences.",
-  email: "hello@example.com", // TODO: put your real email here
+  email: "imanthaushan0309@gmail.com",
   // Replace these with your own files in /public/images (e.g. profile.jpg)
   heroImage: "/images/profile.webp",
   skillsImage: "/images/skills-photo.png",

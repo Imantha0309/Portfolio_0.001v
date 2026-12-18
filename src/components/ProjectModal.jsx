@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 export default function ProjectModal({ project, onClose }) {
   const reduce = useReducedMotion();
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
+  const [activeShot, setActiveShot] = useState(null);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -39,6 +40,11 @@ export default function ProjectModal({ project, onClose }) {
   }, [onClose]);
 
   const fade = reduce ? { duration: 0.01 } : { duration: 0.3 };
+  const shots = project.screenshots ?? [];
+  const previewSrc = activeShot?.src ?? project.image;
+  const previewAlt =
+    activeShot?.alt ?? project.imageAlt ?? `Screenshot of ${project.title}`;
+  const meta = [project.category, project.year].filter(Boolean).join(" · ");
 
   return (
     <motion.div
@@ -60,7 +66,35 @@ export default function ProjectModal({ project, onClose }) {
           className="modal-img"
           layoutId={reduce ? undefined : `project-img-${project.id}`}
         >
-          <img src={project.image} alt={`Screenshot of ${project.title}`} />
+          <div className="modal-preview">
+            {previewSrc && <img src={previewSrc} alt={previewAlt} />}
+          </div>
+          {shots.length > 0 && (
+            <ul className="modal-thumbs" aria-label="Project screenshots">
+              {shots.map((shot, i) => (
+                <li key={i}>
+                  {shot.src ? (
+                    <button
+                      type="button"
+                      className="modal-thumb"
+                      onClick={() => setActiveShot(shot)}
+                      aria-pressed={activeShot === shot}
+                      aria-label={`Show screenshot: ${shot.alt}`}
+                    >
+                      <img src={shot.src} alt="" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="modal-thumb is-placeholder"
+                      disabled
+                      aria-label="Screenshot not added yet"
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
         </motion.div>
 
         <motion.div
@@ -73,14 +107,22 @@ export default function ProjectModal({ project, onClose }) {
           <button ref={closeRef} className="modal-close" onClick={onClose} aria-label="Close project details">
             <span aria-hidden="true">✕</span>
           </button>
-          <p className="modal-meta">
-            {project.category} · {project.year}
-          </p>
+          <p className="modal-meta">{meta}</p>
           <h3 id="modal-title" className="modal-title">
             {project.title}
           </h3>
-          <p className="modal-role">{project.role}</p>
+          {project.role && <p className="modal-role">{project.role}</p>}
           <p className="modal-summary">{project.summary}</p>
+          {project.howItWorks?.length > 0 && (
+            <div className="modal-steps">
+              <p className="modal-steps-title">How it works</p>
+              <ol>
+                {project.howItWorks.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          )}
           <ul className="tags" aria-label="Tech stack">
             {project.stack.map((t) => (
               <li key={t}>{t}</li>

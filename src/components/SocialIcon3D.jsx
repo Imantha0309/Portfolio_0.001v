@@ -54,6 +54,8 @@ export default function SocialIcon3D({ social, index, inView, paused }) {
 
   const faceBg = social.gradient ?? social.color;
 
+  const isMail = social.url.startsWith("mailto:");
+
   return (
     <motion.li
       className="social-item"
@@ -64,9 +66,12 @@ export default function SocialIcon3D({ social, index, inView, paused }) {
       <a
         className="social-link"
         href={social.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${social.label} profile (opens in a new tab)`}
+        {...(isMail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+        aria-label={
+          isMail
+            ? `${social.label} (opens your mail app)`
+            : `${social.label} profile (opens in a new tab)`
+        }
         onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
         onPointerLeave={() => setHovered(false)}
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setFocused(true)}
