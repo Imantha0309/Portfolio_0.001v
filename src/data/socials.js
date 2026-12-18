@@ -6,7 +6,7 @@ export const socials = [
   {
     id: "github",
     label: "GitHub",
-    url: "https://github.com/your-username",
+    url: "https://github.com/Imantha0309",
     color: "#181717",
     sideColor: "#0b0b0b",
     ...socialPaths.github,
@@ -19,7 +19,7 @@ export const socials = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/your-username",
+    url: "https://www.linkedin.com/in/imantha-ushan/",
     color: "#0A66C2",
     sideColor: "#074a8e",
     ...socialPaths.linkedin,
@@ -32,7 +32,7 @@ export const socials = [
   {
     id: "instagram",
     label: "Instagram",
-    url: "https://www.instagram.com/your-username",
+    url: "https://www.instagram.com/imantha_ushan__",
     color: "#DD2A7B",
     gradient:
       "linear-gradient(45deg, #F9A03F 0%, #E1306C 50%, #833AB4 100%)",
@@ -47,7 +47,7 @@ export const socials = [
   {
     id: "youtube",
     label: "YouTube",
-    url: "https://www.youtube.com/@your-channel",
+    url: "https://www.youtube.com/@imantha-ushan",
     color: "#FF0000",
     sideColor: "#b30000",
     ...socialPaths.youtube,
@@ -60,7 +60,7 @@ export const socials = [
   {
     id: "whatsapp",
     label: "WhatsApp",
-    url: "https://wa.me/94000000000",
+    url: "https://wa.me/94717141515",
     color: "#25D366",
     sideColor: "#1a9a4a",
     ...socialPaths.whatsapp,
