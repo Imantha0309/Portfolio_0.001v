@@ -34,8 +34,7 @@ export const socials = [
     label: "Instagram",
     url: "https://www.instagram.com/imantha_ushan__",
     color: "#DD2A7B",
-    gradient:
-      "linear-gradient(45deg, #F9A03F 0%, #E1306C 50%, #833AB4 100%)",
+    gradient: "linear-gradient(45deg, #F9A03F 0%, #E1306C 50%, #833AB4 100%)",
     sideColor: "#a31f58",
     ...socialPaths.instagram,
     duration: 16,
