@@ -57,7 +57,7 @@ export const projects = [
     role: "Developer",
     summary: "Built a full-stack POS, Inventory & Billing web application for small shops using React, Node.js, Express, MongoDB, and Tailwind CSS. Automates stock tracking, invoice generation with PDF export, and real-time sales overview in a single unified dashboard. \n(un: owner@shop.lk , pw: owner123 ) ",
     stack: [],
-    image: "public\\projects\\pos.png",
+    image: "/projects/pos.png",
     imageAlt: "Placeholder screenshot for Project Five",
     screenshots: [],
     liveUrl: "https://shop-inventory-billing-deploy.vercel.app/",
