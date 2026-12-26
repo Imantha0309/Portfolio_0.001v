@@ -23,6 +23,22 @@ Needs Node 18 or newer.
 | Photos | replace `public/images/profile.svg` and `skills-photo.svg` (then update the paths in `site.js`) |
 | Project screenshots | replace `public/images/project-1.svg` ... `project-5.svg` (720 x 920 works best) |
 
+## Admin page
+
+The content editor lives at `#/admin` (e.g. `http://localhost:5173/#/admin`). It is not linked from the public site.
+
+1. Generate a password hash:
+
+   ```bash
+   node scripts/hash-password.mjs "your password"
+   ```
+
+2. Paste the printed hash into `PASSWORD_HASH` in `src/admin/config.js` (it ships empty, so the admin stays locked until you do this).
+3. Open `#/admin`, unlock, and edit. Changes are saved in this browser only.
+4. While running `npm run dev`, the **Save** button writes the generated files straight into `src/data/`; **Save & deploy** also commits and pushes them so Vercel redeploys. On a deployed build these buttons are hidden, so use the Export tab: copy or download the generated files into `src/data/`, then redeploy.
+
+**Security note:** this is a client-side gate on a static site. The hash is shipped in the public JavaScript bundle, so a short password can be cracked offline from it. Use a long passphrase, and don't treat it as real access control.
+
 ## Notes
 
 - Fonts (Italiana, Urbanist) load from Google Fonts in `index.html`.

@@ -1,7 +1,7 @@
 /* ============================================================
    Project visuals
    Device frames, 16:10 screenshots and 3D depth for the
-   Projects grid and the project modal. Loaded after
+   Projects strip and the project modal. Loaded after
    styles.css, so it only refines what needs to change.
    ============================================================ */
 
@@ -14,7 +14,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 10px;
-  background: #fff;
+  background: #f8f9fb;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     inset 1px 0 0 rgba(255, 255, 255, 0.4),
@@ -28,7 +28,7 @@
   gap: 5px;
   height: var(--bar-h);
   padding: 0 10px;
-  background: #f4f3f1;
+  background: #e9e7e4;
   border-bottom: 1px solid rgba(10, 10, 10, 0.06);
 }
 .shot-bar i {
@@ -47,7 +47,7 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--shot-bg, #f3f4f6);
+  background: var(--shot-bg, #e8eaee);
 }
 .shot-screen img {
   position: absolute;
@@ -58,7 +58,22 @@
   object-position: center;
 }
 
-/* ---------- Projects grid ---------- */
+/* Clean fallback for an empty or broken screenshot path. */
+.shot-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #d9dce1;
+  color: #6b7280;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Projects strip ---------- */
 .project-item {
   perspective: 1200px;
 }
@@ -68,12 +83,18 @@
     0 1px 2px rgba(10, 10, 10, 0.07),
     0 12px 28px rgba(10, 10, 10, 0.09),
     0 32px 64px rgba(10, 10, 10, 0.07);
+  /* Only transform/opacity may animate; the hover shadow swaps instantly. */
+  transition: none;
 }
 .project-card:hover {
   box-shadow:
     0 2px 4px rgba(10, 10, 10, 0.08),
     0 18px 40px rgba(10, 10, 10, 0.12),
     0 44px 88px rgba(10, 10, 10, 0.1);
+}
+.project-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 .project-img {
   flex: none;
@@ -93,22 +114,75 @@
   gap: 4px;
   padding: 0 8px;
 }
-@media (min-width: 768px) {
-  .project-stage {
-    padding: 0 clamp(8px, 2vw, 24px) 32px;
-  }
+
+/* Fan mode: width, overlap, rotation and stage height all come from
+   src/lib/fan.js, so nothing here is a fixed offset. */
+.project-stage.is-fan {
+  padding: 0;
+  overflow: visible;
 }
-@media (max-width: 767px) {
-  .project-card.project-card {
-    aspect-ratio: auto;
-    height: auto;
-  }
+
+/* Carousel below ~900px: one snap-centred card, neighbours peeking. */
+.project-stage.is-carousel {
+  --carousel-card: clamp(260px, 78vw, 640px);
+  padding: 8px 0 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-@media (max-width: 899px) {
-  /* The framed 16:10 preview must not be clipped by the old 38vh cap. */
-  .modal-img {
-    max-height: none;
-  }
+.project-stage.is-carousel::-webkit-scrollbar {
+  display: none;
+}
+.project-list.is-row {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 0 max(20px, calc((100% - var(--carousel-card)) / 2)) 8px;
+}
+.project-list.is-row .project-item {
+  flex: 0 0 var(--carousel-card);
+  scroll-snap-align: center;
+}
+.project-list.is-row .project-card {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: auto;
+  height: auto;
+}
+.project-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+.project-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.project-dot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+.project-dot.is-active::before {
+  background: var(--ink);
+}
+.project-dot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+  border-radius: 50%;
 }
 
 /* ---------- Modal ---------- */

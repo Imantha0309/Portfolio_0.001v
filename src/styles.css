@@ -3,8 +3,8 @@
   --ink: #0a0a0a;
   --text: #3d3d3d;
   --muted: #6b7280;
-  --line: #e5e7eb;
-  --bg: #ffffff;
+  --line: #d8dae0;
+  --bg: #f4f5f7;
   --serif: "Italiana", "Times New Roman", serif;
   --sans: "Urbanist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --header-h: 100px;
@@ -162,7 +162,7 @@ footer[id] {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #fff;
+  background: #f8f9fb;
 }
 .header-inner {
   height: var(--header-h);
@@ -377,7 +377,7 @@ footer[id] {
   height: 53cqw;
   margin: -26.5cqw 0 0 -26.5cqw;
   border-radius: 50%;
-  background: #f3f4f6;
+  background: #e8eaee;
 }
 .photo-pos {
   position: absolute;
@@ -431,7 +431,7 @@ footer[id] {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #fff;
+  background: #f8f9fb;
   box-shadow: 0 10px 30px rgba(17, 24, 39, 0.1), 0 2px 6px rgba(17, 24, 39, 0.06);
   display: flex;
   flex-direction: column;
@@ -501,7 +501,7 @@ footer[id] {
   display: flex;
   flex-direction: column;
   padding: 0;
-  background: #fff;
+  background: #f8f9fb;
   border: 1px solid var(--line);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   text-align: left;
@@ -518,7 +518,7 @@ footer[id] {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: #f3f4f6;
+  background: #e8eaee;
 }
 .project-img img {
   width: 100%;
@@ -568,12 +568,12 @@ footer[id] {
   width: min(960px, 100%);
   max-height: 90vh;
   overflow: auto;
-  background: #fff;
+  background: #f8f9fb;
 }
 .modal-img {
   display: flex;
   flex-direction: column;
-  background: #f3f4f6;
+  background: #e8eaee;
   overflow: hidden;
 }
 .modal-img img {
@@ -592,7 +592,7 @@ footer[id] {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: #fff;
+  background: #f8f9fb;
   border-top: 1px solid var(--line);
 }
 .modal-thumbs li {
@@ -605,7 +605,7 @@ footer[id] {
   aspect-ratio: 4 / 3;
   padding: 0;
   overflow: hidden;
-  background: #f3f4f6;
+  background: #e8eaee;
   border: 1px solid var(--ink);
   cursor: pointer;
 }
@@ -846,7 +846,7 @@ footer[id] {
     width: 44px;
     height: 44px;
     padding: 0 10px;
-    background: #fff;
+    background: #f8f9fb;
     border: 1px solid var(--ink);
     cursor: pointer;
   }
@@ -862,7 +862,7 @@ footer[id] {
     top: var(--header-h);
     display: none;
     padding: 1rem var(--pad) 1.5rem;
-    background: #fff;
+    background: #f8f9fb;
     border-bottom: 1px solid var(--line);
   }
   .nav.is-open {
